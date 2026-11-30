@@ -1,5 +1,6 @@
 package es.um.calso.dojoreservation.application;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -12,6 +13,7 @@ import es.um.calso.dojoreservation.domain.model.Exercise;
 import es.um.calso.dojoreservation.domain.model.Intensity;
 import es.um.calso.dojoreservation.domain.model.PhysicalExercise;
 import es.um.calso.dojoreservation.domain.model.TechnicalExercise;
+import es.um.calso.dojoreservation.domain.model.TrainingProposal;
 import es.um.calso.dojoreservation.domain.model.Weapon;
 import es.um.calso.dojoreservation.domain.port.DojoRepository;
 import es.um.calso.dojoreservation.domain.port.ProposalRepository;
@@ -41,6 +43,21 @@ public class RegisterProposalExercisesUseCaseTest {
 		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-MIX-005A", 45, exercises);
 
 		assertTrue(result.accepted());
+	}
+
+	@Test
+	void testGivenScheduledSessionWhenRegisterProposalWithTechnicalAndPhysicalExercisesThenStoredWithExercises() {
+		// BDD-05a
+		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(20, Intensity.LOW));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005A", 45, exercises);
+		TrainingProposal proposal = proposalRepository.findById("PROP-MIX-005A").orElseThrow();
+
+		assertEquals("DOJO-01", proposal.dojoId());
+		assertEquals("SES-001", proposal.sessionId());
+		assertEquals(45, proposal.durationMinutes());
+		assertEquals(exercises, proposal.exercises());
 	}
 
 }
