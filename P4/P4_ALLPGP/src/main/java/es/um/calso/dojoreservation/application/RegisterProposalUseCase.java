@@ -31,12 +31,15 @@ public class RegisterProposalUseCase {
 			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_PROPOSAL_DURATION));
 		}
 
-		proposalRepository.save(new TrainingProposal(dojoId, sessionId, proposalId, durationMinutes));
+		proposalRepository.save(new TrainingProposal(dojoId, sessionId, proposalId, durationMinutes, List.of()));
 
 		return new RegistrationResult(true, Optional.empty());
 	}
 
-	public RegistrationResult register(String dojoId, String sessionId, String proposalId, int durationMinutes, List<Exercise> exercises) {
+	public RegistrationResult register(String dojoId, String sessionId, String proposalId, int durationMinutes,
+			List<Exercise> exercises) {
+		proposalRepository.save(new TrainingProposal(dojoId, sessionId, proposalId, durationMinutes, exercises));
+
 		return new RegistrationResult(true, Optional.empty());
 	}
 
