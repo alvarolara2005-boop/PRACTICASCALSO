@@ -8,6 +8,10 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import es.um.calso.dojoreservation.domain.model.Exercise;
+import es.um.calso.dojoreservation.domain.model.Intensity;
+import es.um.calso.dojoreservation.domain.model.PhysicalExercise;
+import es.um.calso.dojoreservation.domain.model.TechnicalExercise;
 import es.um.calso.dojoreservation.domain.model.Weapon;
 import es.um.calso.dojoreservation.domain.port.DojoRepository;
 import es.um.calso.dojoreservation.domain.port.ProposalRepository;

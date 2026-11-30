@@ -1,8 +1,10 @@
 package es.um.calso.dojoreservation.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import es.um.calso.dojoreservation.domain.model.Dojo;
+import es.um.calso.dojoreservation.domain.model.Exercise;
 import es.um.calso.dojoreservation.domain.model.RejectionReason;
 import es.um.calso.dojoreservation.domain.model.TrainingProposal;
 import es.um.calso.dojoreservation.domain.model.TrainingSession;
@@ -31,6 +33,10 @@ public class RegisterProposalUseCase {
 
 		proposalRepository.save(new TrainingProposal(dojoId, sessionId, proposalId, durationMinutes));
 
+		return new RegistrationResult(true, Optional.empty());
+	}
+
+	public RegistrationResult register(String dojoId, String sessionId, String proposalId, int durationMinutes, List<Exercise> exercises) {
 		return new RegistrationResult(true, Optional.empty());
 	}
 
