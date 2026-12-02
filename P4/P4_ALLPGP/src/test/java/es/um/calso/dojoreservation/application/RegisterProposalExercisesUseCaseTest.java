@@ -69,18 +69,48 @@ public class RegisterProposalExercisesUseCaseTest {
 
 		assertTrue(proposalRepository.findById("PROP-TEC-004").isEmpty());
 	}
-	
+
 	@Test
 	void testGivenRequiredWeaponUnavailableWhenRegisterThenProposalRepositoryIsNeverCalledToSave() {
 		// BDD-04
 		List<Exercise> exercises = List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU"))));
-		
+
 		ProposalRepository mockRepository = mock(ProposalRepository.class);
 		RegisterProposalUseCase isolatedUseCase = new RegisterProposalUseCase(dojoRepository, mockRepository);
-		
+
 		isolatedUseCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45, exercises);
 
 		verify(mockRepository, never()).save(any());
+	}
+
+	@Test
+	void testGivenScheduledSessionOnDojoWithLevelBegginerWhenRegisterProposalWithPhysicalExerciseLevelHighThenRejected() {
+		// BDD-05
+		List<Exercise> exercises = List.of(new PhysicalExercise(45, Intensity.HIGH));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-FIS-005", 45, exercises);
+
+		assertFalse(result.accepted());
+	}
+
+	@Test
+	void testGivenScheduledSessionOnDojoWithLevelBegginerWhenRegisterProposalWithPhysicalExerciseLevelHighThenReasonIntensityNotAllowed() {
+		// BDD-05
+		List<Exercise> exercises = List.of(new PhysicalExercise(45, Intensity.HIGH));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-FIS-005", 45, exercises);
+
+		assertEquals(RejectionReason.INTENSITY_NOT_ALLOWED, result.rejectionReason().orElseThrow());
+	}
+	
+	@Test
+	void testGivenScheduledSessionOnDojoWithLevelBegginerWhenRegisterProposalWithPhysicalExerciseLevelHighThenNotStored() {
+		// BDD-05
+		List<Exercise> exercises = List.of(new PhysicalExercise(45, Intensity.HIGH));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-FIS-005", 45, exercises);
+
+		assertTrue(proposalRepository.findById("PROP-FIS-005").isEmpty());
 	}
 
 	@Test
