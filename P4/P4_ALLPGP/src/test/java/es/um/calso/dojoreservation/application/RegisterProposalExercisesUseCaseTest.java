@@ -1,7 +1,12 @@
 package es.um.calso.dojoreservation.application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 import java.util.List;
 import java.util.Set;
@@ -12,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import es.um.calso.dojoreservation.domain.model.Exercise;
 import es.um.calso.dojoreservation.domain.model.Intensity;
 import es.um.calso.dojoreservation.domain.model.PhysicalExercise;
+import es.um.calso.dojoreservation.domain.model.RejectionReason;
 import es.um.calso.dojoreservation.domain.model.TechnicalExercise;
 import es.um.calso.dojoreservation.domain.model.TrainingProposal;
 import es.um.calso.dojoreservation.domain.model.Weapon;
@@ -32,6 +38,49 @@ public class RegisterProposalExercisesUseCaseTest {
 		proposalRepository = new InMemoryProposalRepository();
 
 		useCase = new RegisterProposalUseCase(dojoRepository, proposalRepository);
+	}
+
+	@Test
+	void testGivenScheduledSessionOnDojoWithBoAndKatanaWhenRegisterProposalWithTechnicalExerciseRequiringNunchakuThenRejected() {
+		// BDD-04
+		List<Exercise> exercises = List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU"))));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45, exercises);
+
+		assertFalse(result.accepted());
+	}
+
+	@Test
+	void testGivenScheduledSessionOnDojoWithBoAndKatanaWhenRegisterProposalWithTechnicalExerciseRequiringNunchakuThenReasonRequiredWeaponUnavailable() {
+		// BDD-04
+		List<Exercise> exercises = List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU"))));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45, exercises);
+
+		assertEquals(RejectionReason.REQUIRED_WEAPON_UNAVAILABLE, result.rejectionReason().orElseThrow());
+	}
+
+	@Test
+	void testGivenScheduledSessionOnDojoWithBoAndKatanaWhenRegisterProposalWithTechnicalExerciseRequiringNunchakuThenNotStored() {
+		// BDD-04
+		List<Exercise> exercises = List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU"))));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45, exercises);
+
+		assertTrue(proposalRepository.findById("PROP-TEC-004").isEmpty());
+	}
+	
+	@Test
+	void testGivenRequiredWeaponUnavailableWhenRegisterThenProposalRepositoryIsNeverCalledToSave() {
+		// BDD-04
+		List<Exercise> exercises = List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU"))));
+		
+		ProposalRepository mockRepository = mock(ProposalRepository.class);
+		RegisterProposalUseCase isolatedUseCase = new RegisterProposalUseCase(dojoRepository, mockRepository);
+		
+		isolatedUseCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45, exercises);
+
+		verify(mockRepository, never()).save(any());
 	}
 
 	@Test
