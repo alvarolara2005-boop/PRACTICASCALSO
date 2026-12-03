@@ -128,4 +128,37 @@ class RegisterProposalExercisesUseCaseTest {
 				List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))), new PhysicalExercise(20, Intensity.LOW))));
 	}
 
+	@Test
+	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenRejected() {
+		// BDD-05b
+		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(20, Intensity.LOW));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-MIX-005B", 50, exercises);
+
+		assertFalse(result.accepted());
+	}
+
+	@Test
+	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenReasonExerciseDurationMissmatch() {
+		// BDD-05b
+		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(20, Intensity.LOW));
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-MIX-005B", 50, exercises);
+
+		assertEquals(RejectionReason.EXERCISE_DURATION_MISMATCH, result.rejectionReason().orElseThrow());
+	}
+
+	@Test
+	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenNothingIsSaved() {
+		// BDD-05b
+		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(20, Intensity.LOW));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005B", 50, exercises);
+
+		verify(proposalRepository, never()).save(any());
+	}
+
 }
