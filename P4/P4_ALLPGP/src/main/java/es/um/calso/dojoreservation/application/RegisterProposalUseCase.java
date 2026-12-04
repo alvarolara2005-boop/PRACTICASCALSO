@@ -48,13 +48,37 @@ public class RegisterProposalUseCase {
 		Dojo dojo = dojoRepository.findById(dojoId).orElseThrow();
 		TrainingSession session = dojo.findSessionById(sessionId).orElseThrow();
 
+		// 1. Comprobar si la duración de la propuesta excede la duración disponible en
+		// la sesión
+
 		if (durationMinutes > session.maximumDurationMinutes()) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.PROPOSAL_EXCEEDS_AVAILABLE_DURATION));
-		} else if (durationMinutes == 0) {
+		}
+
+		// 1. Comprobar que la duración de la propuesta no es 0
+
+		if (durationMinutes == 0) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_PROPOSAL_DURATION));
 		}
 
-		// Comprobar si falta algún arma requerida para algún ejercicio
+		// 4. Comrpobar si la suma de las duraciones de todos los ejercicios coinciden
+		// con la duración total
+
+		int totalDuration = 0;
+
+		for (Exercise e : exercises) {
+			if (e instanceof PhysicalExercise pe) {
+				totalDuration += pe.durationMinutes();
+			} else if (e instanceof TechnicalExercise te) {
+				totalDuration += te.durationMinutes();
+			}
+		}
+
+		if (durationMinutes != totalDuration) {
+			return new RegistrationResult(false, Optional.of(RejectionReason.EXERCISE_DURATION_MISMATCH));
+		}
+
+		// 5. Comprobar si falta algún arma requerida para algún ejercicio de la sesión
 
 		Set<Weapon> requiredWeapons = exercises.stream().filter(TechnicalExercise.class::isInstance)
 				.map(TechnicalExercise.class::cast).flatMap(e -> e.weapons().stream()).collect(Collectors.toSet());
@@ -63,7 +87,7 @@ public class RegisterProposalUseCase {
 			return new RegistrationResult(false, Optional.of(RejectionReason.REQUIRED_WEAPON_UNAVAILABLE));
 		}
 
-		// Comprobar si la intensidad está permitida
+		// 5. Comprobar si la intensidad está permitida en la sesión
 
 		Intensity maxIntensity = exercises.stream().filter(PhysicalExercise.class::isInstance)
 				.map(PhysicalExercise.class::cast).map(e -> e.intensity()).max(Comparator.naturalOrder()).orElseThrow();
