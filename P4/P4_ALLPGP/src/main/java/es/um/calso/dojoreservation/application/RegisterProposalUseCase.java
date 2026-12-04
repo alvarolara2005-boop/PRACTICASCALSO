@@ -60,6 +60,12 @@ public class RegisterProposalUseCase {
 		if (durationMinutes == 0) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_PROPOSAL_DURATION));
 		}
+		
+		// 2. Comprobar que la lista de ejercicios no está vacía
+		
+		if (exercises.isEmpty()) {
+			return new RegistrationResult(false, Optional.of(RejectionReason.EXERCISES_REQUIRED));
+		}
 
 		// 4. Comrpobar si la suma de las duraciones de todos los ejercicios coinciden
 		// con la duración total
