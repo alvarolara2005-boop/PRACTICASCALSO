@@ -60,11 +60,26 @@ public class RegisterProposalUseCase {
 		if (durationMinutes == 0) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_PROPOSAL_DURATION));
 		}
-		
+
 		// 2. Comprobar que la lista de ejercicios no está vacía
-		
+
 		if (exercises.isEmpty()) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.EXERCISES_REQUIRED));
+		}
+
+		// 3. Comprobar que las duraciones de todos los ejercicios son mayores que 0
+
+		boolean containsInvalidDuration = false;
+
+		for (Exercise e : exercises) {
+			if ((e instanceof PhysicalExercise pe && pe.durationMinutes() <= 0)
+					|| (e instanceof TechnicalExercise te && te.durationMinutes() <= 0)) {
+				containsInvalidDuration = true;
+			}
+		}
+
+		if (containsInvalidDuration) {
+			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_EXERCISE_DURATION));
 		}
 
 		// 4. Comrpobar si la suma de las duraciones de todos los ejercicios coinciden
