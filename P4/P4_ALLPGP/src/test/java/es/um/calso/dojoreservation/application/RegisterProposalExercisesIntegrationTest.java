@@ -33,7 +33,7 @@ class RegisterProposalExercisesIntegrationTest {
 	}
 
 	@Test
-	void testGivenCatalogWhenRegisterExerciseRequiringNunchakuThenProposalIsNotRetrievable() {
+	void testGivenDojoWithoutNunchakuWhenRegisterExerciseRequiringNunchakuThenProposalIsNotRetrievable() {
 		// BDD-04
 		useCase.register("DOJO-01", "SES-001", "PROP-TEC-004", 45,
 				List.of(new TechnicalExercise(45, Set.of(new Weapon("NUNCHAKU")))));
@@ -42,7 +42,7 @@ class RegisterProposalExercisesIntegrationTest {
 	}
 
 	@Test
-	void testGivenCatalogWhenRegisterHighIntensityForBeginnerThenProposalIsNotRetrievable() {
+	void testGivenBeginnerSessionWhenRegisterHighIntensityForBeginnerThenProposalIsNotRetrievable() {
 		// BDD-05
 		useCase.register("DOJO-01", "SES-001", "PROP-FIS-005", 45, List.of(new PhysicalExercise(45, Intensity.HIGH)));
 
@@ -50,7 +50,7 @@ class RegisterProposalExercisesIntegrationTest {
 	}
 
 	@Test
-	void testGivenCatalogWhenRegisterMixedExercisesThenProposalIsRetrievableWithExercisesAndTarget() {
+	void testGivenScheduledSessionWhenRegisterMixedExercisesThenProposalIsRetrievableWithExercisesAndTarget() {
 		// BDD-05a
 		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
 				new PhysicalExercise(20, Intensity.LOW));
@@ -62,6 +62,38 @@ class RegisterProposalExercisesIntegrationTest {
 		assertEquals("SES-001", proposal.sessionId());
 		assertEquals(45, proposal.durationMinutes());
 		assertEquals(exercises, proposal.exercises());
+	}
+
+	@Test
+	void testGivenSessionWhenRegisterProposalOf50MinutesExercisesWithDurationSumming45ThenProposalIsNotRetrievable() {
+		// BDD-05b
+		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(20, Intensity.LOW));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005B", 50, exercises);
+
+		assertTrue(proposalRepository.findById("PROP-MIX-005B").isEmpty());
+	}
+
+	@Test
+	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenProposalIsNotRetrievable() {
+		// BDD-05c
+		List<Exercise> exercises = List.of();
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005C", 45, exercises);
+
+		assertTrue(proposalRepository.findById("PROP-MIX-005C").isEmpty());
+	}
+	
+	@Test
+	void testGivenSessionWhenRegisterProposalContainingExerciseWithInvalidDurationThenProposalIsNotRetrievable() {
+		// BDD-05d
+		List<Exercise> exercises = List.of(new TechnicalExercise(0, Set.of(new Weapon("BO"))),
+				new PhysicalExercise(45, Intensity.LOW));
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005D", 45, exercises);
+
+		assertTrue(proposalRepository.findById("PROP-MIX-005D").isEmpty());
 	}
 
 }
