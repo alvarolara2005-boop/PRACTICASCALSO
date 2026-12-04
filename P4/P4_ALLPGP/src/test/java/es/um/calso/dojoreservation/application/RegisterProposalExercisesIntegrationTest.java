@@ -20,7 +20,7 @@ import es.um.calso.dojoreservation.domain.port.ProposalRepository;
 import es.um.calso.dojoreservation.infrastructure.persistence.InMemoryDojoRepository;
 import es.um.calso.dojoreservation.infrastructure.persistence.InMemoryProposalRepository;
 
-public class RegisterProposalExercisesIntegrationTest {
+class RegisterProposalExercisesIntegrationTest {
 	private DojoRepository dojoRepository;
 	private ProposalRepository proposalRepository;
 	private RegisterProposalUseCase useCase;
