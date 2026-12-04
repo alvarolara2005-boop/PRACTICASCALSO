@@ -160,5 +160,35 @@ class RegisterProposalExercisesUseCaseTest {
 
 		verify(proposalRepository, never()).save(any());
 	}
+	
+	@Test
+	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenRejected() {
+		// BDD-05c
+		List<Exercise> exercises = List.of();
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-MIX-005C", 45, exercises);
+
+		assertFalse(result.accepted());
+	}
+
+	@Test
+	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenReasonExerciseDurationMissmatch() {
+		// BDD-05c
+		List<Exercise> exercises = List.of();
+
+		RegistrationResult result = useCase.register("DOJO-01", "SES-001", "PROP-MIX-005C", 45, exercises);
+
+		assertEquals(RejectionReason.EXERCISES_REQUIRED, result.rejectionReason().orElseThrow());
+	}
+
+	@Test
+	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenNothingIsSaved() {
+		// BDD-05c
+		List<Exercise> exercises = List.of();
+
+		useCase.register("DOJO-01", "SES-001", "PROP-MIX-005C", 45, exercises);
+
+		verify(proposalRepository, never()).save(any());
+	}
 
 }
