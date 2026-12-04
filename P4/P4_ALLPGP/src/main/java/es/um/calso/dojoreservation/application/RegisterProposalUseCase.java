@@ -69,14 +69,7 @@ public class RegisterProposalUseCase {
 
 		// 3. Comprobar que las duraciones de todos los ejercicios son mayores que 0
 
-		boolean containsInvalidDuration = false;
-
-		for (Exercise e : exercises) {
-			if ((e instanceof PhysicalExercise pe && pe.durationMinutes() <= 0)
-					|| (e instanceof TechnicalExercise te && te.durationMinutes() <= 0)) {
-				containsInvalidDuration = true;
-			}
-		}
+		boolean containsInvalidDuration = containsInvalidDuration(exercises);
 
 		if (containsInvalidDuration) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.INVALID_EXERCISE_DURATION));
@@ -85,15 +78,7 @@ public class RegisterProposalUseCase {
 		// 4. Comrpobar si la suma de las duraciones de todos los ejercicios coinciden
 		// con la duración total
 
-		int totalDuration = 0;
-
-		for (Exercise e : exercises) {
-			if (e instanceof PhysicalExercise pe) {
-				totalDuration += pe.durationMinutes();
-			} else if (e instanceof TechnicalExercise te) {
-				totalDuration += te.durationMinutes();
-			}
-		}
+		int totalDuration = getTotalDuration(exercises);
 
 		if (durationMinutes != totalDuration) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.EXERCISE_DURATION_MISMATCH));
@@ -122,6 +107,33 @@ public class RegisterProposalUseCase {
 		proposalRepository.save(new TrainingProposal(dojoId, sessionId, proposalId, durationMinutes, exercises));
 
 		return new RegistrationResult(true, Optional.empty());
+	}
+
+	private static boolean containsInvalidDuration(List<Exercise> exercises) {
+		boolean containsInvalidDuration = false;
+
+		for (Exercise e : exercises) {
+			if ((e instanceof PhysicalExercise pe && pe.durationMinutes() <= 0)
+					|| (e instanceof TechnicalExercise te && te.durationMinutes() <= 0)) {
+				containsInvalidDuration = true;
+			}
+		}
+
+		return containsInvalidDuration;
+	}
+
+	private static int getTotalDuration(List<Exercise> exercises) {
+		int totalDuration = 0;
+
+		for (Exercise e : exercises) {
+			if (e instanceof PhysicalExercise pe) {
+				totalDuration += pe.durationMinutes();
+			} else if (e instanceof TechnicalExercise te) {
+				totalDuration += te.durationMinutes();
+			}
+		}
+
+		return totalDuration;
 	}
 
 }
