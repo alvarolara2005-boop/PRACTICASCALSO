@@ -129,7 +129,7 @@ class RegisterProposalExercisesUseCaseTest {
 	}
 
 	@Test
-	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenRejected() {
+	void testGivenSessionWhenRegisterProposalOf50MinutesExercisesWithDurationSumming45ThenRejected() {
 		// BDD-05b
 		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
 				new PhysicalExercise(20, Intensity.LOW));
@@ -140,7 +140,7 @@ class RegisterProposalExercisesUseCaseTest {
 	}
 
 	@Test
-	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenReasonExerciseDurationMissmatch() {
+	void testGivenSessionWhenRegisterProposalOf50MinutesExercisesWithDurationSumming45ThenReasonExerciseDurationMissmatch() {
 		// BDD-05b
 		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
 				new PhysicalExercise(20, Intensity.LOW));
@@ -151,7 +151,7 @@ class RegisterProposalExercisesUseCaseTest {
 	}
 
 	@Test
-	void testGivenSessionOf50MinutesWhenRegisterExercisesWithDuration45ThenNothingIsSaved() {
+	void testGivenSessionWhenRegisterProposalOf50MinutesExercisesWithDurationSumming45ThenNothingIsSaved() {
 		// BDD-05b
 		List<Exercise> exercises = List.of(new TechnicalExercise(25, Set.of(new Weapon("BO"))),
 				new PhysicalExercise(20, Intensity.LOW));
@@ -172,7 +172,7 @@ class RegisterProposalExercisesUseCaseTest {
 	}
 
 	@Test
-	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenReasonExerciseDurationMissmatch() {
+	void testGivenSessionWhenRegisterProposalWithEmptyExercisesListThenReasonExercisesRequired() {
 		// BDD-05c
 		List<Exercise> exercises = List.of();
 
