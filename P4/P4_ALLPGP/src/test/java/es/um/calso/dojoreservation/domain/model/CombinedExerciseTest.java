@@ -12,27 +12,27 @@ class CombinedExerciseTest {
 	}
 
 	@Test
-	void testGiven15And15WhenCheckBalanceThenBalanced() {
+	void testGivenTechnicalAndPhysicalEqualWhenCheckBalanceThenBalanced() { // Antes 15/15
 		assertTrue(combined(15, 15).isBalanced());
 	}
 
 	@Test
-	void testGiven12And18WhenCheckBalanceThenBalancedAt40Limit() {
+	void testGivenTechnicalBelowLimitWhenCheckBalanceThenBalanced() { // Antes 12/18
 		assertTrue(combined(12, 18).isBalanced());
 	}
 
 	@Test
-	void testGiven18And12WhenCheckBalanceThenBalancedAt60Limit() {
+	void testGivenPhysicalBelowLimitWhenCheckBalanceThenBalanced() { // Antes 18/12
 		assertTrue(combined(18, 12).isBalanced());
 	}
 
 	@Test
-	void testGiven11And19WhenCheckBalanceThenUnbalanced() {
+	void testGivenTechnicalUnbalancedWhenCheckBalanceThenUnbalanced() { // Antes 11/19
 		assertFalse(combined(11, 19).isBalanced());
 	}
 
 	@Test
-	void testGiven19And11WhenCheckBalanceThenUnbalanced() {
+	void testGivenPhysicalUnbalancedWhenCheckBalanceThenUnbalanced() { // Antes 19/11
 		assertFalse(combined(19, 11).isBalanced());
 	}
 
