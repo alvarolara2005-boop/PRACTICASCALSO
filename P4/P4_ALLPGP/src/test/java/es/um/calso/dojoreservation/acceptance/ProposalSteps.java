@@ -31,17 +31,19 @@ import io.cucumber.java.en.When;
 
 public class ProposalSteps {
 
-	private final DojoRepository dojoRepository = new InMemoryDojoRepository();
-	private final ProposalRepository proposalRepository = new InMemoryProposalRepository();
-	private final RegisterProposalUseCase useCase = new RegisterProposalUseCase(dojoRepository, proposalRepository);
-	private String dojoId;
-	private RegistrationResult result;
+	// Hacemos estas variables accesibles desde AiProposalSteps
+	public static DojoRepository dojoRepository = new InMemoryDojoRepository();
+	public static ProposalRepository proposalRepository = new InMemoryProposalRepository();
+	public static RegisterProposalUseCase useCase = new RegisterProposalUseCase(dojoRepository, proposalRepository);
+
+	public static String dojoId;
+	public static RegistrationResult result;
 
 	@Given("dojo {string} has the scheduled session {string}")
 	public void dojo_has_the_scheduled_session(String dojoId, String sessionId) {
 		Dojo dojo = dojoRepository.findById(dojoId).orElseThrow();
 		dojo.findSessionById(sessionId).orElseThrow();
-		this.dojoId = dojoId;
+		ProposalSteps.dojoId = dojoId;
 	}
 
 	@Given("session {string} of dojo {string} has a maximum duration of {int} minutes")
@@ -49,7 +51,7 @@ public class ProposalSteps {
 			Integer durationMinutes) {
 		Dojo dojo = dojoRepository.findById(dojoId).orElseThrow();
 		TrainingSession session = dojo.findSessionById(sessionId).orElseThrow();
-		this.dojoId = dojoId;
+		ProposalSteps.dojoId = dojoId;
 
 		assertEquals(durationMinutes, session.maximumDurationMinutes());
 	}
@@ -58,7 +60,7 @@ public class ProposalSteps {
 	public void session_of_dojo_is_of_level(String sessionId, String dojoId, String level) {
 		Dojo dojo = dojoRepository.findById(dojoId).orElseThrow();
 		TrainingSession session = dojo.findSessionById(sessionId).orElseThrow();
-		this.dojoId = dojoId;
+		ProposalSteps.dojoId = dojoId;
 
 		assertEquals(level, session.level().toString());
 	}
@@ -66,7 +68,7 @@ public class ProposalSteps {
 	@Given("dojo {string} has weapon {string}")
 	public void dojo_has_weapon(String dojoId, String weapon) {
 		Dojo dojo = dojoRepository.findById(dojoId).orElseThrow();
-		this.dojoId = dojoId;
+		ProposalSteps.dojoId = dojoId;
 
 		assertTrue(dojo.weapons().stream().anyMatch(w -> w.name().equals(weapon)));
 	}
@@ -114,7 +116,6 @@ public class ProposalSteps {
 	@Then("proposal {string} has exercises:")
 	public void proposal_has_exercises(String proposalId, List<Exercise> exercises) {
 		assertEquals(exercises, proposalRepository.findById(proposalId).orElseThrow().exercises());
-
 	}
 
 	@DataTableType
@@ -134,5 +135,4 @@ public class ProposalSteps {
 
 		return Arrays.stream(weapons.split(",")).map(String::trim).map(Weapon::new).collect(Collectors.toSet());
 	}
-
 }
