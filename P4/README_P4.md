@@ -21,11 +21,11 @@
 
 ## 2. Plan de trabajo y dependencias
 
-| Incremento / HU / escenario | Responsable | Revisor | Dependencia | Rama / PR | Estado |
-|---|---|---|---|---|---|
-| **Etapa 1: HU-01 y HU-02 hasta BDD-05d** | Pablo García Pérez | Álvaro Lara Lara | Proyecto base compila | `[PR de relevo]` | GREEN + UML HU-02 |
-| **Etapa 2: HU-03 BDD-06–09, 10–12 y 13d** | Álvaro Lara Lara | Pablo García Pérez | Commit GREEN integrado de etapa 1 | `[PR final]` | GREEN + UML HU-03 |
-| **HU-03: límites 15/15, 12/18, 18/12, 11/19 y 19/11 en JUnit** | Álvaro Lara Lara | Pablo García Pérez | Dominio combinado | `[tests/commits]` | GREEN (7 tests) |
+| Incremento / HU / escenario | Responsable | Revisor | Dependencia | Estado |
+|---|---|---|---|---|
+| **Etapa 1: HU-01 y HU-02 hasta BDD-05d** | Pablo García Pérez | Álvaro Lara Lara | Proyecto base compila | GREEN + UML HU-02 |
+| **Etapa 2: HU-03 BDD-06–09, 10–12 y 13d** | Álvaro Lara Lara | Pablo García Pérez | Commit GREEN integrado de etapa 1 | GREEN + UML HU-03 |
+| **HU-03: límites 15/15, 12/18, 18/12, 11/19 y 19/11 en JUnit** | Álvaro Lara Lara | Pablo García Pérez | Dominio combinado | GREEN (7 tests) |
 
 **Commit obligatorio de relevo de la etapa 1:** `[HASH_RELEVO]`.
 **Ejecución de regresión en ese commit:** `[URL/reporte]`.
@@ -39,11 +39,11 @@
 
 | HU / escenario | Fase y resultado observado | Mensaje de commit | Hash | Prueba o ejecución vinculada |
 | -- | -- | -- | -- | -- |
-| HU-03 / BDD-06 | ATDD: escenario `undefined` | `ATDD-TEST HU-03 BDD-06: definir escenario de propuesta IA válida` | `[HASH_1]` | Cucumber log |
-| HU-03 / BDD-06 | TDD: RED por API inexistente | `TDD-TEST HU-03 BDD-06: exigir extracción de ejercicios desde JSON válido` | `[HASH_2]` | JUnit log |
-| HU-03 / BDD-06 | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-06: extraer propuesta IA desde JSON` | `[HASH_3]` | JUnit log |
-| HU-03 / BDD-13d | TDD: RED de aserción | `TDD-TEST HU-03 BDD-13d: exigir equilibrio 40-60%` | `[HASH_4]` | JUnit log |
-| HU-03 / BDD-13d | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-13d: comprobar equilibrio de componentes en dominio` | `[HASH_5]` | JUnit log |
+| HU-03 / BDD-06 | ATDD: escenario `undefined` | `ATDD-TEST HU-03 BDD-06: definir escenario de propuesta IA válida` | 174cb90 | Cucumber log |
+| HU-03 / BDD-06 | TDD: RED por API inexistente | `TDD-TEST HU-03 BDD-06: exigir extracción de ejercicios desde JSON válido` | 59994fd | JUnit log |
+| HU-03 / BDD-06 | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-06: extraer propuesta IA desde JSON` | e5ebc01 | JUnit log |
+| HU-03 / BDD-13d | TDD: RED de aserción | `TDD-TEST HU-03 BDD-13d: exigir equilibrio 40-60%` | b8a4a44 | JUnit log |
+| HU-03 / BDD-13d | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-13d: comprobar equilibrio de componentes en dominio` | dec434b | JUnit log |
 | HU-03 / BDD-13d | ATDD: escenario GREEN | `ATDD-FEAT HU-03 BDD-13d: verificar rechazo y ausencia de registro` | `[HASH_6]` | Maven / Actions |
 
 **Política adoptada antes del trabajo:**
@@ -78,11 +78,11 @@
 - **Vídeo individual:** [Enlace YouTube]
 - **Rama, PR y revisión:** `[PR de relevo]`
 
-| Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable | Minuto del vídeo |
-|---|---|---|---|---|
-| ATDD-TEST | `[HASH_P1]` | `features/hu02...` | undefined | 0:45 |
-| TDD-TEST | `[HASH_P2]` | `RegisterProposalExercisesUseCaseTest` | RED (assert) | 1:30 |
-| TDD-FEAT | `[HASH_P3]` | `RegisterProposalUseCase.java` | GREEN | 3:00 |
+| Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable |
+|---|---|---|---|
+| ATDD-TEST | `[HASH_P1]` | `features/hu02...` | undefined |
+| TDD-TEST | `[HASH_P2]` | `RegisterProposalExercisesUseCaseTest` | RED (assert) |
+| TDD-FEAT | `[HASH_P3]` | `RegisterProposalUseCase.java` | GREEN |
 
 **Qué hizo emerger el diseño:** El test de suma obligó a extraer la comprobación `durationMinutes != totalDuration` al caso de uso.
 
@@ -93,14 +93,14 @@
 - **Vídeo individual:** [Enlace YouTube]
 - **Rama, PR y revisión:** `feature/hu03-ai-proposals` / `[PR final]`
 
-| Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable | Minuto del vídeo |
-|---|---|---|---|---|
-| ATDD-TEST: feature + Cucumber inicial | `[HASH_A]` | `hu03-ai-proposals.feature` | Undefined (Cucumber) | 0:45 |
-| TDD-TEST: primer JUnit RED | `[HASH_B]` | `CombinedExerciseTest` | RED (falta regla 40-60) | 1:35 |
-| TDD-FEAT: GREEN mínimo | `[HASH_C]` | `CombinedExercise.java` | GREEN (isBalanced) | 3:00 |
-| TDD-REFACTOR (resolver Smells) | `[HASH_D]` | `CombinedExerciseTest.java` | GREEN (refactor nombres) | 4:15 |
-| ATDD-FEAT: Cucumber final y regresión | `[HASH_E]` | `AiProposalSteps.java` | 111 tests GREEN | 5:30 |
-| CI final | `[HASH_F]` | GitHub Actions | Todo en verde | 6:00 |
+| Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable |
+|---|---|---|---|
+| ATDD-TEST: feature + Cucumber inicial | `[HASH_A]` | `hu03-ai-proposals.feature` | Undefined (Cucumber) |
+| TDD-TEST: primer JUnit RED | `[HASH_B]` | `CombinedExerciseTest` | RED (falta regla 40-60) |
+| TDD-FEAT: GREEN mínimo | `[HASH_C]` | `CombinedExercise.java` | GREEN (isBalanced) |
+| TDD-REFACTOR (resolver Smells) | `[HASH_D]` | `CombinedExerciseTest.java` | GREEN (refactor nombres) |
+| ATDD-FEAT: Cucumber final y regresión | `[HASH_E]` | `AiProposalSteps.java` | 111 tests GREEN |
+| CI final | `[HASH_F]` | GitHub Actions | Todo en verde |
 
 **Qué hizo emerger el diseño:** El test de límites (11/19) nos obligó a crear el record `CombinedExercise` y extraer la lógica `isBalanced()` al dominio. Los tests también exigieron usar un `Stub` (`FixedResponseAiProposalProvider`) para simular las respuestas del proveedor.
 
@@ -112,7 +112,7 @@
 |---|---|---|---|---|
 | Tras HU-01 | [hu01.md](./docs/uml/hu01.md) | de77c7e... | `TrainingProposal`, `ProposalRepository` | BDD-01a |
 | Tras HU-02 | [hu02.md](./docs/uml/hu02.md) | de67ccf... | `Exercise`, `TechnicalExercise`, `PhysicalExercise` | BDD-05b |
-| Tras HU-03 | [hu03.md](./docs/uml/hu03.md) | `[HASH_FINAL]` | `CombinedExercise`, `AiProposalProvider`, `AiProposalJsonParser` | BDD-13d |
+| Tras HU-03 | [hu03.md](./docs/uml/hu03.md) | aa157bc | `CombinedExercise`, `AiProposalProvider`, `AiProposalJsonParser` | BDD-13d |
 
 **Cambio explicado en el vídeo:** Se explica cómo `CombinedExercise` surge de la necesidad de validar la regla del 40-60% y cómo se relaciona por **composición** con `TechnicalExercise` y `PhysicalExercise`.
 
