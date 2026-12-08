@@ -40,7 +40,7 @@ public class RequestAiProposalUseCase {
 		AiProposalJsonParser.ParsedProposal parsed;
 		try {
 			parsed = parser.parse(raw);
-		} catch (AiResponseInvalidException e) {
+		} catch (AiResponseInvalidError e) {
 			return new RegistrationResult(false, Optional.of(RejectionReason.EXTERNAL_RESPONSE_INVALID));
 		}
 

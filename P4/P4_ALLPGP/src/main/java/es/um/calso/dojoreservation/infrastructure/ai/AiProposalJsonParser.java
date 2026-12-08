@@ -3,7 +3,7 @@ package es.um.calso.dojoreservation.infrastructure.ai;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import es.um.calso.dojoreservation.domain.model.*;
-import es.um.calso.dojoreservation.domain.port.AiResponseInvalidException;
+import es.um.calso.dojoreservation.domain.port.AiResponseInvalidError;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +23,7 @@ public final class AiProposalJsonParser {
 			JsonNode root = mapper.readTree(rawJson);
 			if (root == null || !root.hasNonNull("proposalId") || !root.hasNonNull("durationMinutes")
 					|| !root.has("exercises") || !root.get("exercises").isArray()) {
-				throw new AiResponseInvalidException("Missing required fields");
+				throw new AiResponseInvalidError("Missing required fields");
 			}
 			String proposalId = root.get("proposalId").asText();
 			int duration = root.get("durationMinutes").asInt();
@@ -32,10 +32,10 @@ public final class AiProposalJsonParser {
 				exercises.add(parseExercise(ex));
 			}
 			return new ParsedProposal(proposalId, duration, exercises);
-		} catch (AiResponseInvalidException e) {
+		} catch (AiResponseInvalidError e) {
 			throw e;
 		} catch (Exception e) {
-			throw new AiResponseInvalidException("Malformed JSON", e);
+			throw new AiResponseInvalidError("Malformed JSON", e);
 		}
 	}
 
@@ -46,7 +46,7 @@ public final class AiProposalJsonParser {
 		case "TECHNICAL" -> new TechnicalExercise(minutes, weapons(ex.path("requiredWeapons")));
 		case "PHYSICAL" -> new PhysicalExercise(minutes, Intensity.valueOf(ex.path("intensity").asText()));
 		case "COMBINED" -> parseCombined(ex, minutes);
-		default -> throw new AiResponseInvalidException("Unknown exercise type: " + type);
+		default -> throw new AiResponseInvalidError("Unknown exercise type: " + type);
 		};
 	}
 

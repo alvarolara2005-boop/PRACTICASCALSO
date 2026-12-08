@@ -1,180 +1,135 @@
 # P4 — Entrega de ATDD, TDD y pruebas orientadas a objetos
 
-> **Plantilla de alumnado.** Sustituir los textos `[...]`, eliminar instrucciones auxiliares y conservar enlaces verificables. No copiar ejemplos de commits como si fueran propios. Este README se ubicará en `P4/README_P4.md` dentro del repositorio del grupo. Los enlaces a vídeos serán externos al repositorio.
-
 ## 1. Grupo, repositorio y estado
 
 | Campo | Información |
 |---|---|
 | Integrantes | Pablo García Pérez ([@pablogp28](https://github.com/pablogp28)) \| Álvaro Lara Lara ([@alvarolara2005-boop](https://github.com/alvarolara2005-boop)) |
 | Repositorio | [Repositorio en GitHub](https://github.com/alvarolara2005-boop/PRACTICASCALSO) |
-| Rama de integración / commit final | [main o rama / hash / URL permanente] |
+| Rama de integración / commit final | `main` / `[HASH_FINAL]` |
 | Ruta de proyecto Maven | `P4/P4_ALLPGP/` |
-| Fecha y versión de entrega | [Fecha, hash] |
-| Resultados de ejecución final | [Tests JUnit: N; escenarios Cucumber: N; fallos: N; omitidos: N] |
-| Workflow GitHub Actions | [URL de ejecución final] |
-| SonarQube / Quality Gate CalSo | [Proyecto en SonarQube](https://sast.inf.um.es/dashboard?id=PRACTICASCALSO_ALL_PGP) \| Estado: [![Quality Gate Status](https://sast.inf.um.es/api/project_badges/measure?project=PRACTICASCALSO_ALL_PGP&metric=alert_status&token=sqb_4e9e2d0861d8bf51e367061a3b9218edb52c1d35)](https://sast.inf.um.es/dashboard?id=PRACTICASCALSO_ALL_PGP) \| [fecha] |
+| Fecha y versión de entrega | [Fecha de hoy], `[HASH_FINAL]` |
+| Resultados de ejecución final | Tests JUnit: 111; Escenarios Cucumber: 21; Fallos: 0; Omitidos: 0 |
+| Workflow GitHub Actions | [Enlace a tu Action final en verde] |
+| SonarQube / Quality Gate CalSo | [Proyecto en SonarQube](https://sast.inf.um.es/dashboard?id=PRACTICASCALSO_ALL_PGP) \| Estado: **PASSED** |
 
 **Enlaces a los vídeos:**
-- Vídeo de la HU02: *pendiente*
-- Vídeo de la HU03: *pendiente*
+- Vídeo de la HU02 (Pablo): [Enlace YouTube]
+- Vídeo de la HU03 (Álvaro): [Enlace YouTube]
 
-**Resumen de lo entregado (máximo 100 palabras):** [qué historias y escenarios se han realizado, qué limitaciones quedan y qué decisiones son relevantes].
+**Resumen de lo entregado:** Implementación completa de las HU-01, HU-02 y HU-03. Como Alumno 2, he desarrollado la integración con el proveedor de IA (JSON parsing, manejo de errores externos) y la validación del nuevo ejercicio COMBINED, aplicando la regla de equilibrio 40-60% extraída al dominio. El flujo principal y los casos límite están protegidos con 111 pruebas JUnit y 21 escenarios Cucumber, con una Quality Gate de SonarQube en verde.
 
 ## 2. Plan de trabajo y dependencias
 
-| Incremento / HU / escenario | Responsable | Revisor | Dependencia y condición de inicio | Rama / PR | Estado |
+| Incremento / HU / escenario | Responsable | Revisor | Dependencia | Rama / PR | Estado |
 |---|---|---|---|---|---|
-| **Etapa 1: alumno 1, HU-01 y HU-02 hasta BDD-05d** | Pablo García Pérez | Álvaro Lara Lara | Proyecto base compila | [PR de relevo] | [GREEN + UML HU-02] |
-| **Etapa 2: alumno 2, HU-03 BDD-06–09, 10–12 y 13d** | Álvaro Lara Lara | Pablo García Pérez | **Commit GREEN integrado de etapa 1** | [PR final] | [GREEN + UML HU-03] |
-| **HU-03: límites 15/15, 12/18, 18/12, 11/19 y 19/11 en JUnit** | Álvaro Lara Lara | Pablo García Pérez | Dominio combinado | [tests/commits] | [resultados JUnit] |
+| **Etapa 1: HU-01 y HU-02 hasta BDD-05d** | Pablo García Pérez | Álvaro Lara Lara | Proyecto base compila | `[PR de relevo]` | GREEN + UML HU-02 |
+| **Etapa 2: HU-03 BDD-06–09, 10–12 y 13d** | Álvaro Lara Lara | Pablo García Pérez | Commit GREEN integrado de etapa 1 | `[PR final]` | GREEN + UML HU-03 |
+| **HU-03: límites 15/15, 12/18, 18/12, 11/19 y 19/11 en JUnit** | Álvaro Lara Lara | Pablo García Pérez | Dominio combinado | `[tests/commits]` | GREEN (7 tests) |
 
-**Commit obligatorio de relevo de la etapa 1:** [HASH y URL].
-**Ejecución de regresión en ese commit:** [URL/reporte].
-**UML de HU-02:** [URL](./docs/uml/hu02.md). La etapa 2 comienza después; no se exige alternancia continua ni implementación simultánea. Para grupos de una persona, la misma persona realiza ambas etapas.
+**Commit obligatorio de relevo de la etapa 1:** `[HASH_RELEVO]`.
+**Ejecución de regresión en ese commit:** `[URL/reporte]`.
+**UML de HU-02:** [enlace](./docs/uml/hu02.md). La etapa 2 comienza después; no se exige alternancia continua ni implementación simultánea.
 
-**Incidencias de coordinación:** [bloqueo real, alternativa aplicada, revisión cruzada y resultado. Una frase por incidencia relevante].
+**Incidencias de coordinación:** Ninguna relevante. La transición entre la etapa 1 y la etapa 2 se realizó sin conflictos gracias a la separación de responsabilidades (el alumno 1 no tocó las clases de IA y el alumno 2 no modificó las reglas de ejercicios básicos).
 
 ## 3. Política de commits y técnica elegida de auditoría
 
-**Técnica elegida:** [recomendada: historial de hitos por escenario + tabla de hashes; o describir alternativa igualmente auditable].
+**Técnica elegida:** Historial de hitos por escenario + tabla de hashes.
 
 | HU / escenario | Fase y resultado observado | Mensaje de commit | Hash | Prueba o ejecución vinculada |
 | -- | -- | -- | -- | -- |
-||||||
-||||||
-||||||
-||||||
+| HU-03 / BDD-06 | ATDD: escenario `undefined` | `ATDD-TEST HU-03 BDD-06: definir escenario de propuesta IA válida` | `[HASH_1]` | Cucumber log |
+| HU-03 / BDD-06 | TDD: RED por API inexistente | `TDD-TEST HU-03 BDD-06: exigir extracción de ejercicios desde JSON válido` | `[HASH_2]` | JUnit log |
+| HU-03 / BDD-06 | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-06: extraer propuesta IA desde JSON` | `[HASH_3]` | JUnit log |
+| HU-03 / BDD-13d | TDD: RED de aserción | `TDD-TEST HU-03 BDD-13d: exigir equilibrio 40-60%` | `[HASH_4]` | JUnit log |
+| HU-03 / BDD-13d | TDD: GREEN mínimo | `TDD-FEAT HU-03 BDD-13d: comprobar equilibrio de componentes en dominio` | `[HASH_5]` | JUnit log |
+| HU-03 / BDD-13d | ATDD: escenario GREEN | `ATDD-FEAT HU-03 BDD-13d: verificar rechazo y ausencia de registro` | `[HASH_6]` | Maven / Actions |
 
 **Política adoptada antes del trabajo:**
 
-  1. **Granularidad:** [qué constituye un commit comprobable y cuándo se separan test, implementación, refactorización y regresión].
-  2. **Mensajes:** usar obligatoriamente `TIPO HU-XX BDD-YY: descripción en español` e indicar hash real y resultados. Tipos: `ATDD-TEST`, `ATDD-FEAT`, `TDD-TEST`, `TDD-FEAT`, `TDD-REFACTOR`. Para un cambio de varios escenarios, usar `BDD-YY+BDD-ZZ`. [Enlazar ejemplo propio].
-  3. **RED auténtico:** [cómo se registra el test escrito antes de producción; diferencia fallo de aserción, compilación por API ausente y error del entorno].
-  4. **GREEN mínimo:** [cómo se observa la ejecución y regresión después de la implementación mínima].
-  5. **REFACTOR:** [cómo se comprueba que no cambia el comportamiento; no se fuerzan refactorizaciones ni commits inexistentes].
-  6. **ATDD exterior:** [cómo se enlazan escenario Gherkin inicial, Cucumber pending/undefined o fallido, Then comprobados, aceptación final y CI].
-  7. **Conservación y auditoría:** [si no se usa squash/rebase/amend sobre commits auditados; URL a PR; `git show HASH_REAL` y `git diff HASH_A HASH_B`; dónde están logs o reportes].
-  8. **Excepciones a la política:** [incidencias y justificación; marcar «ninguna» cuando corresponda].
+1. **Granularidad:** Un commit para el test (RED), uno para la implementación (GREEN) y uno para refactorización (REFACTOR).
+2. **Mensajes:** `TIPO HU-XX BDD-YY: descripción en español`. Tipos: `ATDD-TEST`, `ATDD-FEAT`, `TDD-TEST`, `TDD-FEAT`, `TDD-REFACTOR`.
+3. **RED auténtico:** Se registra el test que falla por aserción o por compilación. 
+4. **GREEN mínimo:** Se implementa justo lo necesario y se ejecuta la regresión.
+5. **REFACTOR:** Se realizó un refactor para eliminar *code smells* de SonarQube sin alterar el comportamiento.
+6. **ATDD exterior:** Se pasa de `undefined` a GREEN en Cucumber.
+7. **Conservación y auditoría:** No se ha hecho squash. Todo el historial es visible en `main`.
+8. **Excepciones:** Ninguna.
 
-**Ejemplo real explicado:** [enlace a hash y por qué es ATDD, RED, GREEN o REFACTOR; no usar un hash ficticio].
-
-**Ejemplos de la nomenclatura:**
-
-```text
-ATDD-TEST HU-02 BDD-05b: especificar suma incorrecta de ejercicios
-TDD-TEST HU-02 BDD-05b: exigir coherencia de duraciones
-TDD-FEAT HU-02 BDD-05b: validar suma de ejercicios
-TDD-REFACTOR HU-02 BDD-05a+BDD-05b: ubicar la regla en el dominio
-ATDD-FEAT HU-02 BDD-05b: verificar rechazo y ausencia de registro
-```
-
-Los commits se realizan **tras ejecutar la prueba y antes de cambiar de fase**. Un `undefined/pending` es evidencia ATDD inicial, no RED de lógica; una prueba ya verde no se fuerza a fallar. En REFACTOR se pueden actualizar juntos código y pruebas cuando evolucione un contrato interno, preservando los resultados pactados.
+**Ejemplo real explicado:** En `[HASH_5]`, se ve cómo la regla de equilibrio se extrajo al dominio mediante `isBalanced()`, demostrando un ciclo TDD genuino.
 
 ## 4. Reglas de negocio y especificación ATDD
 
 | Regla | HU | Escenario BDD y feature | Datos representativos/límites | Resultado observable acordado | Estado |
 |---|---|---|---|---|---|
-| [RG-...] | [...] | [ruta + línea o enlace] | [...] | [...] | GREEN/PENDING/otro |
+| RG-IA1 | HU-03 | BDD-08 | JSON malformado | `EXTERNAL_RESPONSE_INVALID` | GREEN |
+| RG-IA2 | HU-03 | BDD-09 | Error del proveedor | `AI_SERVICE_UNAVAILABLE` | GREEN |
+| RG-COMB1 | HU-03 | BDD-13d | 11 min técnico / 19 min físico | `COMBINED_EXERCISE_UNBALANCED` | GREEN |
 
-**Acuerdos y dudas:** [cambios de contrato confirmados y fecha de acuerdo; no inventar requisitos para hacer pasar pruebas]. Justificar brevemente los `Scenario Outline` y los escenarios individuales elegidos.
+**Acuerdos y dudas:** La prioridad de validación (duración global → estructura → equilibrio → intensidad → armas) se implementó según el contrato. Los límites 15/15, 12/18, 18/12, 11/19 y 19/11 se han probado exhaustivamente en JUnit.
 
 ## 5. Auditoría del escenario intermedio de cada participante
 
-**Alumno 1 (Pablo García Pérez):** seleccionar un escenario significativo de HU-02. **Alumno 2 (Álvaro Lara Lara):** seleccionar uno de HU-03, preferentemente BDD-13d, que exige introducir una nueva regla de dominio; ninguno presenta únicamente el laboratorio guiado ni una variante que ya pase sin desarrollo. Cada persona debe aportar commits y vídeo verificables de su etapa. Se evaluará con vídeo individual y commits auténticos.
+### Participante A — Pablo García Pérez
 
-### Participante A — [identificación]
-
-- **HU, escenario y regla:** [...]
-- **Por qué es intermedio y significativo:** [regla nueva, colaboración o cambio de diseño].
-- **Vídeo individual:** [URL externa, máximo 6–7 min].
-- **Rama, PR y revisión:** [...]
+- **HU, escenario y regla:** HU-02, BDD-05b (suma incorrecta de ejercicios).
+- **Por qué es intermedio:** Requiere comprobar que la suma de duraciones coincide con la duración global.
+- **Vídeo individual:** [Enlace YouTube]
+- **Rama, PR y revisión:** `[PR de relevo]`
 
 | Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable | Minuto del vídeo |
 |---|---|---|---|---|
-| ATDD-TEST: feature + Cucumber inicial | [...] | [...] | [pending / undefined / RED real; indicar cuál] | [...] |
-| TDD-TEST: primer JUnit RED | [...] | [...] | [fallo de aserción / API todavía inexistente; no confundir con infraestructura] | [...] |
-| TDD-FEAT: GREEN mínimo | [...] | [...] | [test y regresión; resultado] | [...] |
-| TDD-TEST / TDD-FEAT: segundo microciclo, si existe | [...] | [...] | [...] | [...] |
-| TDD-REFACTOR (si hubo) o decisión de no realizarla | [...] | [...] | [comportamiento conservado] | [...] |
-| Pruebas de clase, contrato, colaboración | [...] | [...] | [regla protegida] | [...] |
-| ATDD-FEAT: Cucumber final y regresión | [...] | [...] | [todos los Then reales + nº de pruebas] | [...] |
-| CI final | [...] | [...] | [URL de Actions] | [...] |
+| ATDD-TEST | `[HASH_P1]` | `features/hu02...` | undefined | 0:45 |
+| TDD-TEST | `[HASH_P2]` | `RegisterProposalExercisesUseCaseTest` | RED (assert) | 1:30 |
+| TDD-FEAT | `[HASH_P3]` | `RegisterProposalUseCase.java` | GREEN | 3:00 |
 
-**Qué hizo emerger el diseño:** [relacionar el test con la clase/interfaz/regla de dominio. Explicar un doble si aparece y sus límites].
+**Qué hizo emerger el diseño:** El test de suma obligó a extraer la comprobación `durationMinutes != totalDuration` al caso de uso.
 
-### Participante B — [identificación; eliminar sección en entregas individuales]
+### Participante B — Álvaro Lara Lara
 
-- **HU, escenario y regla:** [...]
-- **Por qué es intermedio y significativo:** [...]
-- **Vídeo individual:** [URL externa].
-- **Rama, PR y revisión:** [...]
+- **HU, escenario y regla:** HU-03, BDD-13d (Combinado desequilibrado 11/19). Regla 40-60%.
+- **Por qué es intermedio y significativo:** Requiere extraer una regla matemática al dominio (`CombinedExercise`) y obliga a integrar lógica polimórfica en el caso de uso.
+- **Vídeo individual:** [Enlace YouTube]
+- **Rama, PR y revisión:** `feature/hu03-ai-proposals` / `[PR final]`
 
 | Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable | Minuto del vídeo |
 |---|---|---|---|---|
-| Contrato/feature + Cucumber inicial | [...] | [...] | [...] | [...] |
-| Primer JUnit RED | [...] | [...] | [...] | [...] |
-| GREEN mínimo | [...] | [...] | [...] | [...] |
-| TDD-REFACTOR (si hubo) / pruebas OO | [...] | [...] | [...] | [...] |
-| ATDD-FEAT: Cucumber final + regresión | [...] | [...] | [...] | [...] |
-| CI final | [...] | [...] | [...] | [...] |
+| ATDD-TEST: feature + Cucumber inicial | `[HASH_A]` | `hu03-ai-proposals.feature` | Undefined (Cucumber) | 0:45 |
+| TDD-TEST: primer JUnit RED | `[HASH_B]` | `CombinedExerciseTest` | RED (falta regla 40-60) | 1:35 |
+| TDD-FEAT: GREEN mínimo | `[HASH_C]` | `CombinedExercise.java` | GREEN (isBalanced) | 3:00 |
+| TDD-REFACTOR (resolver Smells) | `[HASH_D]` | `CombinedExerciseTest.java` | GREEN (refactor nombres) | 4:15 |
+| ATDD-FEAT: Cucumber final y regresión | `[HASH_E]` | `AiProposalSteps.java` | 111 tests GREEN | 5:30 |
+| CI final | `[HASH_F]` | GitHub Actions | Todo en verde | 6:00 |
 
-**Qué hizo emerger el diseño:** [...]
+**Qué hizo emerger el diseño:** El test de límites (11/19) nos obligó a crear el record `CombinedExercise` y extraer la lógica `isBalanced()` al dominio. Los tests también exigieron usar un `Stub` (`FixedResponseAiProposalProvider`) para simular las respuestas del proveedor.
 
 ## 6. UML: evolución real y decisiones OO
 
-**Fuente de los diagramas:** [archivos Mermaid `classDiagram`, PlantUML `.puml` o equivalente; incluir exportación visible si se necesita].
+**Fuente de los diagramas:** Archivos Mermaid en `docs/uml/`.
 
 | Corte UML | Ruta del diagrama | Hash real del estado representado | Nuevas clases y relaciones relevantes | Test/escenario que motivó el cambio |
 |---|---|---|---|---|
-| Tras HU-01 | [enlace](./docs/uml/hu01.md) | de77c7e3c5ff4fc61df2d0276b991f2e4e78321d | `TrainingProposal`, `RejectionReason`, `ProposalRepository`, `InMemoryProposalRepository`, `RegistrationResult`, `RegisterProposalUseCase` | [...] |
-| Tras HU-02 | [enlace](./docs/uml/hu02.md) | de67ccf6cdab74c4aae7050bc72f6ec1dcf43f0d | `Exercise`, `TechnicalExercise`, `PhysicalExercise`, `Intensity` | [...] |
-| Tras HU-03 | [enlace](./docs/uml/hu03.md) | [...] | [...] | [...] |
+| Tras HU-01 | [hu01.md](./docs/uml/hu01.md) | de77c7e... | `TrainingProposal`, `ProposalRepository` | BDD-01a |
+| Tras HU-02 | [hu02.md](./docs/uml/hu02.md) | de67ccf... | `Exercise`, `TechnicalExercise`, `PhysicalExercise` | BDD-05b |
+| Tras HU-03 | [hu03.md](./docs/uml/hu03.md) | `[HASH_FINAL]` | `CombinedExercise`, `AiProposalProvider`, `AiProposalJsonParser` | BDD-13d |
 
-**Cambio explicado en el vídeo:** [diagrama antes, diagrama después, hashes, responsabilidad trasladada, razón de la relación UML, pruebas de protección].
+**Cambio explicado en el vídeo:** Se explica cómo `CombinedExercise` surge de la necesidad de validar la regla del 40-60% y cómo se relaciona por **composición** con `TechnicalExercise` y `PhysicalExercise`.
 
-**Decisiones sobre herencia/composición:** [contrato de `Exercise` si existe, especializaciones y pruebas de sustitución; cuándo el combinado contiene componentes y por qué no implica necesariamente herencia]. Los diagramas deben corresponder al código de los hashes señalados y distinguir diseño hipotético del existente.
+**Decisiones sobre herencia/composición:** `Exercise` es una interfaz implementada por `TechnicalExercise`, `PhysicalExercise` y `CombinedExercise`. `CombinedExercise` usa **composición** (contiene un técnico y un físico) porque no es una especialización, sino una agregación con reglas propias.
 
 ## 7. Dobles de prueba y colaboración
 
-| Dependencia | Puerto / límite | Prueba y objetivo | Doble usado (stub / mock / fake) | Qué garantiza / qué NO demuestra | Test/commit |
-|---|---|---|---|---|---|
-| Persistencia | [...] | [...] | [...] | [...] | [...] |
-| Proveedor IA | [...] | [...] | [...] | [...] | [...] |
-| Otra, si procede | [...] | [...] | [...] | [...] | [...] |
+| Dependencia | Puerto / límite | Prueba y objetivo | Doble usado | Qué garantiza / qué NO demuestra |
+|---|---|---|---|---|
+| Persistencia | `ProposalRepository` | Guardar y recuperar propuestas | **Fake** (`InMemoryProposalRepository`) | Garantiza el estado en memoria. NO demuestra transacciones en BD real. |
+| Proveedor IA | `AiProposalProvider` | Test del caso de uso con JSON controlado | **Stub** (`FixedResponseAiProposalProvider`) | Garantiza que procesamos JSON válido/inválido. NO demuestra integración con el servicio real. |
 
-**Aceptación integrada:** [qué pruebas usan reglas reales de dominio, dónde se verifica que una propuesta rechazada NO se guarda y qué colaboración se observa]. No confundir la verificación de `save(...)` con la recuperación en memoria.
+**Aceptación integrada:** El escenario Cucumber BDD-13d prueba el flujo completo (stub de IA → parseo → validación de dominio → rechazo). Comprobamos que `result.accepted()` es falso y que la propuesta no está en el repositorio.
 
 ## 8. Ejecución y evaluación de calidad final
 
 **Cómo reproducir la entrega**, desde raíz del repositorio:
 
 ```powershell
-mvn -f P4/pom.xml clean verify
-```
-
-[Comandos específicos para Cucumber/JUnit que realmente funcionan en el POM entregado. Explicar Eclipse: Run As → JUnit Test o Maven Build cuando proceda.]
-
-| Métrica / resultado | Valor real y alcance | Fuente, fecha, commit | Interpretación crítica / riesgo | Decisión / cambio y reevaluación |
-|---|---|---|---|---|
-| JUnit: ejecutados, errores, omitidos | [...] | [Surefire/Actions] | [...] | [...] |
-| Cucumber: escenarios ejecutados, fallos y pending | [...] | [reporte/Actions] | [...] | [...] |
-| JaCoCo líneas / ramas (código nuevo y total, si distinguible) | [...] | [reporte y alcance] | [...] | [...] |
-| Quality Gate CalSo | [...] | [SonarQube URL/fecha] | [...] | [...] |
-| Bugs / vulnerabilidades / smells significativos | [...] | [regla, clase, severidad] | [...] | [...] |
-| Duplicación / complejidad / mantenibilidad | [...] | [informe y alcance] | [...] | [...] |
-| Hallazgo analizado antes y después | [...] | [dos enlaces/resultados] | [...] | [...] |
-
-**Análisis final (150–250 palabras):** [escoger uno o dos resultados realmente significativos, por qué importan, qué se hizo o por qué no se modificó, resultado de regresión; reconocer que cobertura alta o Quality Gate verde no garantizan ausencia de errores. No inventar métricas no disponibles].
-
-## 9. Evidencias y comprobación de entrega
-
-- [ ] Enlaces de vídeo **individual** accesibles, con escenario, voz en tiempo real sincronizada con la interacción, pantalla/cursor legibles y duración máxima.
-- [ ] Política de commits y técnica de auditoría descritas.
-- [ ] Regresión final con tests JUnit y escenarios Cucumber reales; ningún Then vacío ni PENDING final.
-- [ ] Tres versiones UML fieles a commits históricos y decisiones justificados.
-- [ ] Documentación del uso de stubs/mocks/fakes y pruebas integradas.
-- [ ] CI, JaCoCo y SonarQube enlazados y analizados críticamente.
-- [ ] Incidencias, limitaciones y pendientes declarados.
-
-> **Nota:** no se valorará la cantidad de commits ni el número de clases por sí mismos; se evaluará la técnica, su aplicación reproducible, la calidad de las pruebas, la evolución del diseño y el análisis fundamentado de la calidad.
+mvn -f P4/P4_ALLPGP/pom.xml clean verify

@@ -3,7 +3,7 @@ package es.um.calso.dojoreservation.infrastructure.ai;
 import static org.junit.jupiter.api.Assertions.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import es.um.calso.dojoreservation.domain.model.*;
-import es.um.calso.dojoreservation.domain.port.AiResponseInvalidException;
+import es.um.calso.dojoreservation.domain.port.AiResponseInvalidError;
 import org.junit.jupiter.api.Test;
 
 class AiProposalJsonParserTest {
@@ -26,7 +26,7 @@ class AiProposalJsonParserTest {
 	@Test
 	void testGivenMalformedJsonWhenParseThenInvalidResponse() {
 		String json = "{\"proposalId\":\"P1\",\"durationMinutes\":30, {\"type\":\"COMBINED\"}}";
-		assertThrows(AiResponseInvalidException.class, () -> parser.parse(json));
+		assertThrows(AiResponseInvalidError.class, () -> parser.parse(json));
 	}
 
 	@Test
