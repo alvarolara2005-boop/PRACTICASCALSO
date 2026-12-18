@@ -1,5 +1,5 @@
 package es.um.calso.dojoreservation.domain;
 
-public class AiResponseInvalidException {
+public class AiResponseInvalidException extends Exception {
 
 }
