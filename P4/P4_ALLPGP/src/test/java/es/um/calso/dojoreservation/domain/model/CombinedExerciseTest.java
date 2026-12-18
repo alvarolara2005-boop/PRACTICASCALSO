@@ -44,7 +44,9 @@ class CombinedExerciseTest {
 
 	@Test
 	void testGivenZeroComponentWhenConstructThenRejected() {
-		assertThrows(IllegalArgumentException.class, () -> new CombinedExercise(15,
-				new TechnicalExercise(0, Set.of(new Weapon("BO"))), new PhysicalExercise(15, Intensity.LOW)));
+		TechnicalExercise tExercise = new TechnicalExercise(0, Set.of(new Weapon("BO")));
+		PhysicalExercise pExercise = new PhysicalExercise(15, Intensity.LOW);
+
+		assertThrows(IllegalArgumentException.class, () -> new CombinedExercise(15, tExercise, pExercise));
 	}
 }
