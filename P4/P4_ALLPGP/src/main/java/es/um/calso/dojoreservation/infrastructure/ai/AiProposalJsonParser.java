@@ -12,6 +12,8 @@ import java.util.stream.Collectors;
 
 public final class AiProposalJsonParser {
 
+	private final String DURATION_MINUTES = "durationMinutes";
+	private final String EXERCISES = "exercises";
 	private final ObjectMapper mapper;
 
 	public AiProposalJsonParser(ObjectMapper mapper) {
@@ -21,14 +23,14 @@ public final class AiProposalJsonParser {
 	public ParsedProposal parse(String rawJson) {
 		try {
 			JsonNode root = mapper.readTree(rawJson);
-			if (root == null || !root.hasNonNull("proposalId") || !root.hasNonNull("durationMinutes")
-					|| !root.has("exercises") || !root.get("exercises").isArray()) {
+			if (root == null || !root.hasNonNull("proposalId") || !root.hasNonNull(DURATION_MINUTES)
+					|| !root.has(EXERCISES) || !root.get(EXERCISES).isArray()) {
 				throw new AiResponseInvalidError("Missing required fields");
 			}
 			String proposalId = root.get("proposalId").asText();
-			int duration = root.get("durationMinutes").asInt();
+			int duration = root.get(DURATION_MINUTES).asInt();
 			List<Exercise> exercises = new ArrayList<>();
-			for (JsonNode ex : root.get("exercises")) {
+			for (JsonNode ex : root.get(EXERCISES)) {
 				exercises.add(parseExercise(ex));
 			}
 			return new ParsedProposal(proposalId, duration, exercises);
@@ -41,7 +43,7 @@ public final class AiProposalJsonParser {
 
 	private Exercise parseExercise(JsonNode ex) {
 		String type = ex.path("type").asText();
-		int minutes = ex.path("durationMinutes").asInt();
+		int minutes = ex.path(DURATION_MINUTES).asInt();
 		return switch (type) {
 		case "TECHNICAL" -> new TechnicalExercise(minutes, weapons(ex.path("requiredWeapons")));
 		case "PHYSICAL" -> new PhysicalExercise(minutes, Intensity.valueOf(ex.path("intensity").asText()));
@@ -53,9 +55,9 @@ public final class AiProposalJsonParser {
 	private CombinedExercise parseCombined(JsonNode ex, int minutes) {
 		JsonNode t = ex.path("technical");
 		JsonNode p = ex.path("physical");
-		TechnicalExercise tech = new TechnicalExercise(t.path("durationMinutes").asInt(),
+		TechnicalExercise tech = new TechnicalExercise(t.path(DURATION_MINUTES).asInt(),
 				weapons(t.path("requiredWeapons")));
-		PhysicalExercise phys = new PhysicalExercise(p.path("durationMinutes").asInt(),
+		PhysicalExercise phys = new PhysicalExercise(p.path(DURATION_MINUTES).asInt(),
 				Intensity.valueOf(p.path("intensity").asText()));
 		return new CombinedExercise(minutes, tech, phys);
 	}
