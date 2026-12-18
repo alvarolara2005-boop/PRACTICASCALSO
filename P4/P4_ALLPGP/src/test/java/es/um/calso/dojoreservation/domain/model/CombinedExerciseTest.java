@@ -38,8 +38,10 @@ class CombinedExerciseTest {
 
 	@Test
 	void testGivenCombinedDurationNotEqualToSumWhenConstructThenRejected() {
-		assertThrows(IllegalArgumentException.class, () -> new CombinedExercise(30,
-				new TechnicalExercise(10, Set.of(new Weapon("BO"))), new PhysicalExercise(15, Intensity.LOW)));
+		TechnicalExercise tExercise = new TechnicalExercise(10, Set.of(new Weapon("BO")));
+		PhysicalExercise pExercise = new PhysicalExercise(15, Intensity.LOW);
+		
+		assertThrows(IllegalArgumentException.class, () -> new CombinedExercise(30, tExercise, pExercise));
 	}
 
 	@Test
