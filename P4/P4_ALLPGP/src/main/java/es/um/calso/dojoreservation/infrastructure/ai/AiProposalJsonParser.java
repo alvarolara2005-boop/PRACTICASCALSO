@@ -12,8 +12,9 @@ import java.util.stream.Collectors;
 
 public final class AiProposalJsonParser {
 
-	private final String DURATION_MINUTES = "durationMinutes";
-	private final String EXERCISES = "exercises";
+	private static final String DURATION_MINUTES = "durationMinutes";
+	private static final String EXERCISES = "exercises";
+	
 	private final ObjectMapper mapper;
 
 	public AiProposalJsonParser(ObjectMapper mapper) {
