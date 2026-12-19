@@ -86,7 +86,7 @@ Implementación completa de las HU-01, HU-02 y HU-03. El Alumno 2 desarrolló la
 
 - **HU, escenario y regla:** HU-02, BDD-05b (suma incorrecta de ejercicios), junto con los microciclos vecinos BDD-05c (lista vacía) y BDD-05d (ejercicio de duración cero). Regla: la duración declarada de la propuesta debe coincidir con la suma de las duraciones de sus ejercicios.
 - **Por qué es intermedio y significativo:** No es una variante de valores límite que pase sin desarrollo. Obligó a introducir una abstracción nueva (la interfaz `Exercise` con `TechnicalExercise` y `PhysicalExercise`), una segunda forma de registro con lista de ejercicios que convive con la de HU-01 (método `register()`), y una cadena de validaciones cuyo orden es parte del contrato.
-- **Vídeo individual:** [Enlace YouTube]()
+- **Vídeo individual:** [Enlace YouTube](https://youtu.be/jWyUUe5Nhpw)
 - **Rama, PR y revisión:** `main` / [`a1c83ca`](https://github.com/alvarolara2005-boop/PRACTICASCALSO/commit/a1c83ca), revisado por Álvaro Lara Lara.
 
 | Hito | Commit/URL permanente | Test o archivo | Ejecución y resultado observable |
